@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroClicker: O Futuro Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <div class="status-panel">
+            <h1>Fazenda Sustentável</h1>
+            
+            <div class="resource-box">
+                <span id="moedas" class="value">0</span> <span class="icon">💰</span>
+                <div id="moedas-por-seg" class="rate">0 moedas / seg</div>
+            </div>
+            
+            <div class="resource-box eco-box">
+                <span id="solo" class="value">100%</span> <span class="icon">🌱</span>
+                <div id="solo-por-seg" class="rate">0 saúde / seg</div>
+                <div class="soil-bar-container">
+                    <div id="soil-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clicker-area">
+            <button id="btn-plantar" class="clicker-btn">🚜</button>
+            <p class="warning-text">Atenção: Solo a 0% reduz a produção para 10%!</p>
+        </div>
+    </header>
+
+    <main class="book-menu">
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="tab-loja">Mercado</button>
+            <button class="tab-btn" data-tab="tab-conquistas">Conquistas</button>
+            <button class="tab-btn" data-tab="tab-config">Opções</button>
+        </nav>
+
+        <div class="tabs-content">
+            <section id="tab-loja" class="tab-panel active">
+                <div class="store-container" id="loja">
+                    </div>
+            </section>
+
+            <section id="tab-conquistas" class="tab-panel">
+                <div class="achievements-container" id="conquistas-container">
+                    </div>
+            </section>
+
+            <section id="tab-config" class="tab-panel">
+                <div class="settings-container">
+                    <h2>Controle do Jogo</h2>
+                    <p>O jogo salva automaticamente a cada 10 segundos no seu navegador.</p>
+                    <button id="btn-save" class="btn-config save">Salvar Agora</button>
+                    <button id="btn-reset" class="btn-config danger">Zerar Progresso</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

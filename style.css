@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+:root{
+    --green-dark: #2E7D32;
+    --green-light: #81C784;
+    --earth: #795548;
+    --alert: #e53935;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --bg-grad-1: #c5e1a5;
+    --bg-grad-2: #fff59d;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+    background: linear-gradient(120deg, var(--bg-grad-1), var(--bg-grad-2), #a5d6a7, #ffe082);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ÁREA SUPERIOR: Status e Botão */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.status-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 15px 30px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    margin-bottom: 20px;
+}
+
+.status-panel h1 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 1.5rem;
+    border-right: 2px solid #ddd;
+    padding-right: 20px;
+}
+
+.resource-box { text-align: center; }
+.resource-box .value { font-size: 2rem; font-weight: 800; color: var(--earth); }
+.resource-box.eco-box .value { color: var(--green-dark); }
+.resource-box .rate { font-size: 0.9rem; color: #666; }
+
+.soil-bar-container {
+    width: 100px;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    margin: 5px auto 0;
+    overflow: hidden;
+}
+#soil-bar {
+    height: 100%;
+    background: var(--green-dark);
+    width: 100%;
+    transition: width 0.3s, background 0.3s;
+}
+
+/* BOTÃO GIGANTE */
+.clicker-btn {
+    background: radial-gradient(circle, var(--green-light) 0%, var(--green-dark) 100%);
+    border: 6px solid #fff;
+    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    font-size: 4rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2), inset 0 0 15px rgba(0,0,0,0.3);
+    transition: transform 0.1s;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+.clicker-btn:active { transform: scale(0.92); }
+.clicker-btn:hover { transform: scale(1.05); }
+.warning-text { color: #555; text-align: center; font-size: 0.9rem; font-weight: 600; }
+
+/* ÁREA INFERIOR: Livro Menu (Abas) */
+.book-menu {
+    flex-grow: 1;
+    background: var(--glass-bg);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0 10px; /* Margem para não colar nas bordas laterais */
+}
+
+.tabs-nav {
+    display: flex;
+    background: rgba(0,0,0,0.05);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.5); }
+.tab-btn.active {
+    color: var(--green-dark);
+    background: #fff;
+    border-bottom: 3px solid var(--green-dark);
+}
+
+.tabs-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* LOJA E CARDS */
+.store-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+.upgrade-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: none; /* Escondido por padrão */
+    flex-direction: column;
+    justify-content: space-between;
+}
+.upgrade-card.visible { display: flex; }
+.upgrade-card h3 { margin: 0 0 5px 0; font-size: 1.1rem; }
+.upgrade-card p { font-size: 0.85rem; margin: 3px 0; color: #555; }
+.btn-buy {
+    background: var(--earth);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+.btn-buy:disabled { background: #bbb; cursor: not-allowed; }
+.btn-buy.eco { background: var(--green-dark); }
+.btn-buy:not(:disabled):hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+/* CONQUISTAS */
+.achievements-container { display: flex; flex-wrap: wrap; gap: 10px; }
+.achievement-badge {
+    background: #eee; padding: 8px 15px; border-radius: 20px;
+    font-size: 0.85rem; color: #888; border: 1px dashed #ccc; opacity: 0.6;
+}
+.achievement-badge.unlocked {
+    background: linear-gradient(45deg, #FFD54F, #FFB300);
+    color: #fff; border: none; opacity: 1;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+/* CONFIGURAÇÕES */
+.settings-container { text-align: center; }
+.btn-config {
+    padding: 10px 20px; margin: 5px; border: none; border-radius: 8px;
+    font-weight: 600; color: #fff; cursor: pointer;
+}
+.btn-config.save { background: var(--green-dark); }
+.btn-config.danger { background: var(--alert); }
+
+/* EFEITOS E TOASTS (Notificações) */
+.floating-text {
+    position: fixed; font-weight: bold; pointer-events: none;
+    animation: floatUp 1s ease-out forwards; z-index: 100;
+}
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.2); }
+}
+
+#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+.toast {
+    background: #333; color: #fff; padding: 15px 25px; border-radius: 8px;
+    margin-top: 10px; border-left: 5px solid #FFD54F;
+    animation: slideIn 0.5s, fadeOut 0.5s 4.5s forwards;
+}
+.toast span { font-size: 0.8rem; color: #FFD54F; font-weight: bold; display: block;}
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
